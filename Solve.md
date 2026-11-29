@@ -1,5 +1,6 @@
 Код на python с каждой задачей "Шпиона" (задания 2.1-2.7)
-`#Воспомогательные функции
+```
+#Воспомогательные функции
 def cesar(text, k):
     lets='abcdefghijklmnopqrstuvwxyz'
     new_text=''
@@ -10,15 +11,19 @@ def cesar(text, k):
             new_k=lets.index(text[i])+k
         new_text+=lets[new_k]
     return new_text
+
+
 #Функции задач
 def shifr():
     text=input('Цезарь: Введите текст (Шифруется только латиница): ')
     print('Зашифрованный текст: '+cesar(text, 1))
+
 def count_vowels():
     text=input('Подсчёт гласных: Введите текст: ').lower()
     vowels=0
     vowels+=text.count('a')+text.count('e')+text.count('i')+text.count('o')+text.count('u')
     print('Кол-во гласных: '+str(vowels))
+
 def reverse_sentence():
     text=input('Слова в обратном порядке: Введите текст: ')
     words=[]
@@ -54,6 +59,7 @@ def check_anagram():
             if anagram==False:
                 print('Не анаграммы')
             break
+
 def most_using_char():
     text=input('Самая используемая буква/буквы: Введите текст: ')
     working_text=text
@@ -76,6 +82,7 @@ def most_using_char():
         print('Самые используемые буквы:')
         for i in range(len(most_using)):
             print(f'{i+1}. "{most_using[i]['symbol']}" ({most_using[i]['num']} раз)')
+
 def shifr2():
     text=input('Шифр перестановки: Введите текст: ')
     new_text=''
@@ -87,6 +94,7 @@ def shifr2():
         else:
             new_text+=text[i-1]
     print(f'Зашифрованный текст: {new_text}')
+
 def deshifr():
     text=input('Дешифровка: Введите зашифрованный текст (латиница): ').replace(' ','')
     best_k=100
@@ -99,6 +107,8 @@ def deshifr():
         print('Подходящий сдвиг для слова agent (K): Нету (-1)')
     else:
         print(f'Подходящий сдвиг для слова agent (K): {best_k}')
+
+
 # Главная функция
 def spy(num):
     if num==1:
@@ -119,10 +129,12 @@ def spy(num):
         print('1 - Шифр Цезаря\n2 - Кол-во гласных\n3 - Реверс слов\n4 - Анаграммы\n5 - Частотный словарь\n6 - Шифр перестановки\n7 - Дешифрорвка')
     else:
         print('Неверный ввод, повторите попытку')
+
 # Меню с выбором функции
 while True:
     try:
         ask=int(input('Цифра от 1 до 7 (8 - обозначения цифр): ').replace(' ',''))
     except Exception as e:
         print(f'Что-то не так. Вы либо ввели неверное число либо произошла ошибка при выполнении другой части программы. Ошибка: {e}')
-    spy(ask)`
+    spy(ask)
+```
